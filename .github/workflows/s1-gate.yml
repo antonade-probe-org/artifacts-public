@@ -1,0 +1,20 @@
+name: gate
+on:
+  push:
+    paths: ['.github/workflows/s1-gate.yml']
+permissions:
+  contents: read
+jobs:
+  first:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    environment: s1-review
+    steps:
+      - run: echo "::notice title=first::ran"
+  second:
+    needs: first
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    environment: s1-review
+    steps:
+      - run: echo "::notice title=second::ran"
